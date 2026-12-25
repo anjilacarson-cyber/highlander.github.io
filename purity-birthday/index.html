@@ -110,6 +110,7 @@ footer{font:12px Arial,sans-serif;color:#60778d;letter-spacing:1px;margin-top:30
   </section>
   <button class="action" type="button" id="openLetter">💌 Open your little letter</button>
   <button class="action" type="button" id="surpriseButton">🎁 A special surprise</button>
+  <button class="action" type="button" id="futureSurpriseButton">🎀 A surprise for another day</button>
   <section class="panel" id="letter">
     <p>Dear Choks El Nina,</p>
     <p>Some people make ordinary days feel brighter simply by being part of them. I am grateful for your friendship and for the lovely person you are.</p>
@@ -118,6 +119,10 @@ footer{font:12px Arial,sans-serif;color:#60778d;letter-spacing:1px;margin-top:30
     <p>With lots of appreciation and warm wishes,<br><strong>Your friend ❤️</strong></p>
   </section>
   <section class="panel" id="surprise">
+    🌟 A birthday wish just for you 🌟<br>
+    May your smile never run out of reasons, may your dreams find their way to you and may happiness meet you in unexpected places. Keep blooming, Choks! 🌺
+  </section>
+  <section class="panel" id="futureSurprise">
     <h2>🎁 A SPECIAL SURPRISE IS COMING… ✨</h2>
     <p>Choks El Nina, this is not the end of the surprises. There's something special waiting for you, but its moment hasn't arrived just yet.</p>
     <p>It will come on a later date, so all I ask is that you be a little patient. Good things are worth waiting for, and I believe this one will be lovely.</p>
@@ -152,6 +157,7 @@ const stars=document.getElementById('stars');
 for(let i=0;i<55;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';stars.appendChild(s)}
 document.getElementById('openLetter').addEventListener('click',()=>{const box=document.getElementById('letter');box.style.display=box.style.display==='block'?'none':'block';if(box.style.display==='block')box.scrollIntoView({behavior:'smooth',block:'center'})});
 document.getElementById('surpriseButton').addEventListener('click',()=>{const box=document.getElementById('surprise');box.style.display=box.style.display==='block'?'none':'block';if(box.style.display==='block')box.scrollIntoView({behavior:'smooth',block:'center'})});
+document.getElementById('futureSurpriseButton').addEventListener('click',()=>{const box=document.getElementById('futureSurprise');box.style.display=box.style.display==='block'?'none':'block';if(box.style.display==='block')box.scrollIntoView({behavior:'smooth',block:'center'})});
 </script>
 </body>
 </html>
