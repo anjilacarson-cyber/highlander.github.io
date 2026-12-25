@@ -56,6 +56,17 @@ h1{font-size:clamp(38px,10vw,76px);line-height:1.02;margin:18px 0 8px;color:#ffe
 @keyframes sway{50%{transform:rotate(4deg) scale(1.04)}}
 .panel{margin:24px auto;padding:26px 22px;border:1px solid #e8a9c866;border-radius:24px;background:#ffffff0d;box-shadow:0 12px 50px #08051166;backdrop-filter:blur(8px)}
 .panel p{font-size:clamp(16px,4vw,19px);line-height:1.8;margin:8px 0;color:#fff0f5}
+
+.photo-section{margin:26px auto 30px;max-width:430px}
+.photo-frame{position:relative;padding:10px;border-radius:30px;background:linear-gradient(135deg,#f6d3ff,#a86bd1,#ffd3e8,#8c55ba);box-shadow:0 0 22px #e5a4ff88,0 0 55px #d77ad855;animation:frameGlow 3s ease-in-out infinite alternate;overflow:hidden}
+.photo-frame:before{content:"✦  ✧  ✦  ✧  ✦";position:absolute;inset:5px 12px auto;color:#fff3d9;letter-spacing:18px;font-size:15px;text-shadow:0 0 10px white;animation:twinkle 1.8s infinite alternate;z-index:2}
+.purity-photo{display:block;width:100%;max-height:560px;object-fit:cover;object-position:center 30%;border-radius:22px;border:2px solid #ffe5ff;animation:photoReveal 1.8s ease both}
+.photo-caption{margin:14px 0 0;color:#ffe0f1;font-style:italic;font-size:17px}
+@keyframes frameGlow{to{box-shadow:0 0 32px #f0b6ff,0 0 72px #d77ad888;filter:brightness(1.08)}}
+@keyframes photoReveal{from{opacity:0;transform:translateY(22px) scale(.94);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+.card-section{max-width:420px;margin:30px auto}
+.birthday-card{display:block;width:100%;height:auto;border-radius:20px;border:1px solid #f8c7ed;box-shadow:0 12px 38px #08051188,0 0 24px #d88acb66;animation:appear 1s ease both}
+
 button.action{border:0;border-radius:999px;padding:14px 23px;margin:8px 5px;background:linear-gradient(110deg,#ff9cbe,#ffd5df);color:#451d3a;font-weight:bold;font-size:15px;box-shadow:0 6px 22px #ff8fb855;cursor:pointer}
 button:active{transform:scale(.97)}
 #letter{display:none;text-align:left;animation:appear .8s ease}
@@ -86,6 +97,11 @@ footer{font:12px Arial,sans-serif;color:#e9c6d8;letter-spacing:1px;margin-top:30
   <div class="hero-flowers" aria-label="Flowers">🌷 🌸 🌹 🌸 🌷</div>
   <h1>Happy Birthday</h1>
   <div class="name">Purity — my Choks El Nina ✨</div>
+
+  <section class="photo-section" aria-label="A special photo of Purity">
+    <div class="photo-frame"><img class="purity-photo" src="assets/purity-photo.jpg" alt="Purity, celebrated on her birthday" loading="lazy"></div>
+    <p class="photo-caption">Keep blooming, Choks El Nina 🌷</p>
+  </section>
   <section class="panel">
     <div class="cake">🎂</div>
     <p>Today is all about celebrating the wonderful person you are.</p>
@@ -104,6 +120,10 @@ footer{font:12px Arial,sans-serif;color:#e9c6d8;letter-spacing:1px;margin-top:30
   <section class="panel" id="surprise">
     🌟 A birthday wish just for you 🌟<br>
     May your smile never run out of reasons, may your dreams find their way to you and may happiness meet you in unexpected places. Keep blooming, Choks! 🌺
+  </section>
+
+  <section class="card-section" aria-label="Birthday greeting card">
+    <img class="birthday-card" src="assets/purity-birthday-card.jpg" alt="Purple floral birthday greeting card with birthday wishes for Purity" loading="lazy">
   </section>
   <div class="hero-flowers">💐 <span class="heart">💖</span> 💐</div>
   <footer>MADE WITH CARE • JUST FOR PURITY • 26 DECEMBER 2026</footer>
