@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#24142f">
+<title>For Choks El Nina | Happy Birthday</title>
+<style>
+:root{--pink:#ffd6e7;--rose:#ff8fb8;--cream:#fff5ed;--purple:#311d40}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--cream);background:radial-gradient(circle at 20% 15%,#673c68 0,transparent 35%),radial-gradient(circle at 85% 80%,#743b5b 0,transparent 32%),linear-gradient(145deg,#160f27,#2d193b 55%,#180f2a);overflow-x:hidden}
+#petals,.stars{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.petal{position:absolute;top:-12vh;animation:fall linear infinite;opacity:.8;filter:drop-shadow(0 0 8px #ffc3dc)}
+@keyframes fall{to{transform:translate3d(var(--drift),115vh,0) rotate(620deg)}}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff4c7;box-shadow:0 0 12px 3px #ffd9ef;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.2;transform:scale(.5)}}
+main{position:relative;z-index:1;width:min(92%,720px);margin:0 auto;padding:42px 0 55px;text-align:center}
+.tag{letter-spacing:4px;text-transform:uppercase;color:#ffd5e6;font:11px Arial,sans-serif}
+h1{font-size:clamp(38px,10vw,76px);line-height:1.02;margin:18px 0 8px;color:#ffe3ef;text-shadow:0 0 22px #ff85b6,0 0 48px #b45d9d}
+.name{font-size:clamp(20px,5vw,30px);color:#ffc1d9;font-style:italic}
+.hero-flowers{font-size:clamp(35px,9vw,65px);margin:22px 0;animation:sway 4s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(4deg) scale(1.04)}}
+.panel{margin:24px auto;padding:26px 22px;border:1px solid #e8a9c866;border-radius:24px;background:#ffffff0d;box-shadow:0 12px 50px #08051166;backdrop-filter:blur(8px)}
+.panel p{font-size:clamp(16px,4vw,19px);line-height:1.8;margin:8px 0;color:#fff0f5}
+button{border:0;border-radius:999px;padding:14px 23px;margin:8px 5px;background:linear-gradient(110deg,#ff9cbe,#ffd5df);color:#451d3a;font-weight:bold;font-size:15px;box-shadow:0 6px 22px #ff8fb855;cursor:pointer}
+button:active{transform:scale(.97)}
+#letter{display:none;text-align:left;animation:appear .8s ease}
+#surprise{display:none;font-size:19px;color:#ffe0ec;line-height:1.8}
+@keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.cake{font-size:70px;margin:8px 0;filter:drop-shadow(0 0 16px #ffb3d1)}
+footer{font:12px Arial,sans-serif;color:#e9c6d8;letter-spacing:1px;margin-top:30px}
+.heart{display:inline-block;animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.3)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="petals"></div><div class="stars" id="stars"></div>
+<main>
+  <div class="tag">A little birthday surprise made just for you</div>
+  <div class="hero-flowers" aria-label="Flowers">🌷 🌸 🌹 🌸 🌷</div>
+  <h1>Happy Birthday</h1>
+  <div class="name">Purity — my Choks El Nina ✨</div>
+  <section class="panel">
+    <div class="cake">🎂</div>
+    <p>Today is all about celebrating the wonderful person you are.</p>
+    <p>May your new year be filled with beautiful moments, genuine laughter, answered prayers and countless reasons to smile.</p>
+    <p>You deserve kindness, peace and every good thing life has to offer. 💗</p>
+  </section>
+  <button type="button" id="openLetter">💌 Open your little letter</button>
+  <button type="button" id="surpriseButton">🎁 One more surprise</button>
+  <section class="panel" id="letter">
+    <p>Dear Choks El Nina,</p>
+    <p>Some people make ordinary days feel brighter simply by being part of them. I am grateful for your friendship and for the lovely person you are.</p>
+    <p>Thank you for the conversations, the laughter and the memories. I hope this next chapter brings you opportunities that excite you, people who value you and moments that remind you how special you are.</p>
+    <p>Keep shining, keep growing and never stop being wonderfully you.</p>
+    <p>With lots of appreciation and warm wishes,<br><strong>Your friend ❤️</strong></p>
+  </section>
+  <section class="panel" id="surprise">
+    🌟 A birthday wish just for you 🌟<br>
+    May your smile never run out of reasons, may your dreams find their way to you and may happiness meet you in unexpected places. Keep blooming, Choks! 🌺
+  </section>
+  <div class="hero-flowers">💐 <span class="heart">💖</span> 💐</div>
+  <footer>MADE WITH CARE • JUST FOR PURITY • 26 DECEMBER 2026</footer>
+</main>
+<script>
+const petals=document.getElementById('petals');
+const flowers=['🌸','🌷','🌺','💮','🌼','🌹'];
+for(let i=0;i<24;i++){
+ const el=document.createElement('span');el.className='petal';
+ el.textContent=flowers[Math.floor(Math.random()*flowers.length)];
+ el.style.left=Math.random()*100+'%';el.style.fontSize=(14+Math.random()*18)+'px';
+ el.style.animationDuration=(9+Math.random()*13)+'s';el.style.animationDelay=(-Math.random()*18)+'s';
+ el.style.setProperty('--drift',(Math.random()*160-80)+'px');petals.appendChild(el);
+}
+const stars=document.getElementById('stars');
+for(let i=0;i<55;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';stars.appendChild(s)}
+document.getElementById('openLetter').addEventListener('click',()=>{const box=document.getElementById('letter');box.style.display=box.style.display==='block'?'none':'block';if(box.style.display==='block')box.scrollIntoView({behavior:'smooth',block:'center'})});
+document.getElementById('surpriseButton').addEventListener('click',()=>{const box=document.getElementById('surprise');box.style.display=box.style.display==='block'?'none':'block';if(box.style.display==='block')box.scrollIntoView({behavior:'smooth',block:'center'})});
+</script>
+</body>
+</html>
