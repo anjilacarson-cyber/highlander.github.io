@@ -19,24 +19,26 @@ body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color
 /* First-open curtain reveal */
 #intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#63365e 0,#28152f 65%,#130d20 100%);transition:visibility 1.8s}
 .intro-glow{position:absolute;width:min(75vw,420px);aspect-ratio:1;border-radius:50%;background:#ff9c6b18;box-shadow:0 0 90px 35px #ff9c6b20}
-.curtain{position:absolute;top:0;bottom:0;width:52%;z-index:3;background:repeating-linear-gradient(90deg,#501b43 0,#70274e 13%,#8a355b 18%,#572044 27%,#3b1838 38%);box-shadow:inset 0 0 35px #160a20,0 0 30px #080510;transition:transform 1.8s cubic-bezier(.72,0,.2,1)}
+.curtain{position:absolute;top:0;bottom:0;width:52%;z-index:3;background:repeating-linear-gradient(90deg,#501b43 0,#70274e 13%,#8a355b 18%,#572044 27%,#3b1838 38%);box-shadow:inset 0 0 35px #160a20,0 0 30px #080510;transition:transform 3.6s cubic-bezier(.65,0,.25,1)}
+.curtain:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 10px,#f7c58b66 11px,#fff1c9 12px,#f7c58b44 13px,transparent 15px 28px);opacity:.48;animation:curtainSparkle 1.8s ease-in-out infinite alternate}
+@keyframes curtainSparkle{0%{opacity:.16;filter:brightness(.8)}50%{opacity:.75;filter:brightness(1.8)}100%{opacity:.3;filter:brightness(1.1)}}
 .curtain.left{left:0;border-right:3px solid #d99b7044}
 .curtain.right{right:0;border-left:3px solid #d99b7044}
 .curtain:after{content:"";position:absolute;top:0;bottom:0;width:12px;background:#f4bd8b22;box-shadow:0 0 18px #f8b98b33}
 .curtain.left:after{right:18px}.curtain.right:after{left:18px}
-.rope{position:absolute;z-index:5;top:54%;width:34px;height:120px;border:4px solid #e9b878;border-left-color:transparent;border-radius:50%;filter:drop-shadow(0 0 5px #ffc77b);transition:opacity .5s}
+.rope{position:absolute;z-index:5;top:54%;width:34px;height:120px;border:4px solid #e9b878;border-left-color:transparent;border-radius:50%;filter:drop-shadow(0 0 5px #ffc77b);transition:opacity 1.2s;animation:ropeGlow 1.5s ease-in-out infinite alternate}
+@keyframes ropeGlow{from{filter:drop-shadow(0 0 3px #ffc77b) brightness(.85)}to{filter:drop-shadow(0 0 15px #fff0b4) brightness(1.8)}}
 .rope.left{left:calc(50% - 55px);transform:rotate(-14deg)}.rope.right{right:calc(50% - 55px);transform:rotate(14deg)}
 .rope:after{content:"";position:absolute;width:15px;height:15px;border-radius:50%;background:#ffd69a;top:48%;box-shadow:0 0 12px #ffcf8a}
 .rope.left:after{left:-7px}.rope.right:after{right:-7px}
 .intro-content{position:relative;z-index:6;text-align:center;width:min(90%,480px);padding:24px;transition:opacity .65s,transform .8s}
 .intro-kicker{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#ffe0c2}
-.heart-stage{position:relative;width:min(70vw,280px);height:min(62vw,250px);margin:12px auto 20px;display:grid;place-items:center}
-.heart-shape{position:absolute;width:125px;height:125px;background:linear-gradient(145deg,#ffb06d,#f05b80);transform:rotate(-45deg);border-radius:18px 0 18px 0;filter:drop-shadow(0 0 24px #ff8c9c99);animation:heartPulse 2s ease-in-out infinite}
-.heart-shape:before,.heart-shape:after{content:"";position:absolute;width:125px;height:125px;border-radius:50%;background:inherit}
-.heart-shape:before{top:-62px;left:0}.heart-shape:after{left:62px;top:0}
-@keyframes heartPulse{50%{transform:rotate(-45deg) scale(1.09);filter:drop-shadow(0 0 38px #ff9caa)}}
-.heart-name{position:relative;z-index:2;color:#fff7ee;text-shadow:0 2px 12px #8a214c;font-size:clamp(25px,7vw,38px);font-weight:bold;animation:nameTurn 5s ease-in-out infinite}
-@keyframes nameTurn{0%,15%{transform:rotateY(0) scale(.92)}50%{transform:rotateY(180deg) scale(1.08)}85%,100%{transform:rotateY(360deg) scale(.92)}}
+.heart-stage{position:relative;width:min(78vw,330px);height:min(68vw,275px);margin:12px auto 20px;display:grid;place-items:center;filter:drop-shadow(0 0 12px #ff9b8d)}
+.heart-name{width:100%;height:100%;overflow:visible;animation:heartBreathe 3s ease-in-out infinite}
+.heart-name text{font-family:Georgia,'Times New Roman',serif;font-size:21px;font-weight:bold;letter-spacing:2px;fill:#ffe7d0;stroke:#ff9b72;stroke-width:.55px;paint-order:stroke;filter:drop-shadow(0 0 5px #ffb16e)}
+.heart-name .orbit{transform-origin:150px 125px;animation:heartClockwise 14s linear infinite}
+@keyframes heartClockwise{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes heartBreathe{50%{filter:drop-shadow(0 0 24px #ffae8c) brightness(1.25)}}
 .intro-date{font-size:16px;color:#ffe3d4;letter-spacing:2px;margin:10px 0 22px}
 #openHeart{border:1px solid #ffe0bb88;border-radius:999px;padding:15px 27px;background:linear-gradient(110deg,#ff9b65,#ffd1a1);color:#4b1d3a;font-weight:bold;font-size:16px;box-shadow:0 0 28px #ff9b6570;cursor:pointer;animation:buttonGlow 2s infinite alternate}
 @keyframes buttonGlow{to{box-shadow:0 0 38px #ffc18d}}
@@ -73,7 +75,7 @@ footer{font:12px Arial,sans-serif;color:#e9c6d8;letter-spacing:1px;margin-top:30
   <div class="rope left"></div><div class="rope right"></div>
   <div class="intro-content">
     <div class="intro-kicker">A little surprise is waiting</div>
-    <div class="heart-stage"><div class="heart-shape"></div><div class="heart-name">Purity</div></div>
+    <div class="heart-stage" aria-label="Purity written in the shape of a rotating heart"><svg class="heart-name" viewBox="0 0 300 250" role="img" aria-label="Purity"><defs><path id="purityHeartPath" d="M150 220 C125 195 25 132 25 75 C25 15 105 5 150 65 C195 5 275 15 275 75 C275 132 175 195 150 220"/></defs><g class="orbit"><text><textPath href="#purityHeartPath" textLength="760" lengthAdjust="spacingAndGlyphs">PURITY ✦ PURITY ✦ PURITY ✦ PURITY ✦ PURITY ✦ PURITY ✦</textPath></text></g></svg></div>
     <div class="intro-date">HAPPY BIRTHDAY · 26 DECEMBER</div>
     <button id="openHeart" type="button">🧡 Open the heart</button>
   </div>
@@ -112,7 +114,7 @@ document.getElementById('openHeart').addEventListener('click',()=>{
   if(intro.classList.contains('open'))return;
   intro.classList.add('open');
   document.body.classList.add('revealed');
-  window.setTimeout(()=>intro.classList.add('done'),1900);
+  window.setTimeout(()=>intro.classList.add('done'),3700);
 });
 const petals=document.getElementById('petals');
 const flowers=['🌸','🌷','🌺','💮','🌼','🌹'];
